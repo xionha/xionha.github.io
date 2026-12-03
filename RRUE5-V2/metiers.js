@@ -61,7 +61,7 @@ const METIERS = [
       { titre: 'Mécanismes et consommables', crafts: [
         ['Siphon mécanique', 7], ['Filet de capture', 3], ["Pierre d'éclat", 7], ['Pistolet à silex', 8],
         ['Golem', 23], ["Golem d'Elite", 35], ['Bombe Incendiaire', 2], ['Munitions', 2],
-        ['Munitions explosives', 2], ['Fumigène', 2], ['Pièges', 2],
+        ['Munitions explosives', 2], ['Fumigène', 2], ['Pièges', 2], ['Prothèse', 75],
       ] },
       { titre: 'Véhicules', crafts: [
         ['Bateaux', 100], ['Chariots', 50],

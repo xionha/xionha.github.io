@@ -5,6 +5,34 @@
 // ============================================================================
 const CHANGELOG = [
   {
+    date: '3 décembre 2026',
+    titre: 'Mise à jour du jeu : boucliers magiques, gadgets et Sorcellerie',
+    sections: [
+      { titre: 'Magie', items: [
+        "Les <b>boucliers magiques</b> durent maintenant <b>2 tours</b> (au lieu de jusqu'au prochain Commencer le tour).",
+        "Difficultés de lancement harmonisées : <b>14</b> pour les boucliers qui agissent sur une seule défense, <b>18</b> pour ceux qui agissent sur les deux.",
+        "<b>Voile Ignite</b> : DC 14. <b>Peau de Pierre</b> : DC <b>14</b> (au lieu de 18).",
+        "<b>Bouclier Lumineux</b>, <b>Bouclier Arcanique</b>, <b>Bouclier de Corruption</b> : DC 18.",
+        "<b>Bouclier Magique (M)</b> ne donne plus que <b>+10 Défense Magique</b>, et <b>Bouclier Magique (P)</b> que <b>+10 Défense</b>. Bouclier Magique garde +10 aux deux.",
+      ]},
+      { titre: 'Sorcellerie', items: [
+        "<b>Se mutiler</b> fonctionne maintenant avec un <b>compteur</b> : on choisit le nombre de PV à sacrifier, au lieu de devoir le relancer 10 PV par 10 PV. Toujours <b>2 Corruption par PV</b> : 5 PV donnent 10 Corruption.",
+        "Nouvelle aptitude <b>Mana Corrompu</b> (1 Action Spéciale, il faut au moins 1 Corruption) : convertit la Corruption en <b>Mana, à 1 pour 1</b>, elle aussi avec un compteur.",
+      ]},
+      { titre: 'Combat', items: [
+        "Nouvelle aptitude <b>Taper dans les parties</b> : permet de fuir un combat quand on est désarmé, <b>uniquement en duel</b>. Comme pour la fuite, elle oppose votre vitesse à celle de l'adversaire.",
+      ]},
+      { titre: 'Corruption', items: [
+        "<b>Purification</b> (prêtres) : retire maintenant <b>3 Corruption par point de Foi</b> dépensé, au lieu de 1.",
+        "<b>Concert</b> : réduit aussi la Corruption des spectateurs de 25, comme Divertir et Émouvoir son auditoire.",
+      ]},
+      { titre: 'Objets', items: [
+        "<b>Gadgets</b> (Lancer filet, Pierre d'éclat, Lancer flasque d'acide, Activer Siphon de Mana, Jeter culotte sale) : le jet reste 3d6 + la meilleure valeur entre Capacité de tir et Capacité de combat + Savoir Faire, mais le bonus de Savoir Faire est désormais <b>plafonné à +3</b>.",
+        "<b>Prothèse</b> : les Ingénieurs peuvent la fabriquer (<b>75 points de projet</b>). On peut y équiper un gadget (Bombe Incendiaire, Flèche Barbelée ou Filet), utilisable <b>deux fois</b> pour une action simple. Elle utilise la meilleure stat de combat du personnage.",
+      ]},
+    ],
+  },
+  {
     date: '24 novembre 2026',
     titre: 'Mise à jour du jeu : arts martiaux, prothèses et équilibrage',
     sections: [

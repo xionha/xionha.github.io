@@ -16,7 +16,7 @@ const ALL_CATEGORIES = [
       ]},
       { label: 'Mobilité', abilities: [
         [81, 'Deplacement'], [82, 'Deplacement Monture'], [83, 'Deplacement supplémentaire'],
-        [86, 'Fuir'], [1986, 'Remonter à Cheval'],
+        [86, 'Fuir'], [9016, 'Taper dans les parties'], [1986, 'Remonter à Cheval'],
       ]},
       { label: 'Actions de mêlée', abilities: [
         [1987, "Changer d'arme"], [1724, 'Attrapper'], [1988, 'Couper liens'],
@@ -39,7 +39,7 @@ const ALL_CATEGORIES = [
         [1938, 'Coup Vicieux (Deux armes)'], [1946, 'Renversement (Deux armes)'],
         [1941, 'Faucher les jambes (Deux armes)'], [1942, 'Double fente (Deux armes)'],
       ]},
-      { label: 'Arts martiaux', desc: "Maîtrise Voie du Poing et du Pied. Jet d'attaque : 3d6 + la meilleure valeur entre Incantation et Capacité de combat.", abilities: [
+      { label: 'Arts martiaux', abilities: [
         [2582, 'Ciel Sans Nuages'], [2584, 'Infusion de Chi'], [2578, 'Pied Sauté'], [2579, 'Double Pied'],
         [2580, "Croc du Dragon de 'Ombre"], [2581, 'Paume des trois souffles'],
       ]},
@@ -115,7 +115,7 @@ const ALL_CATEGORIES = [
         [2559, 'Désorientation Synaptique'],
       ]},
       { label: 'Sorcellerie', abilities: [
-        [1624, 'Aura inquiétante'], [1630, 'Se mutiler'], [1631, 'Invocation'],
+        [1624, 'Aura inquiétante'], [1630, 'Se mutiler'], [9015, 'Mana Corrompu'], [1631, 'Invocation'],
         [1639, "Poids de l'âme"], [1642, 'Bouclier de corruption'],
         [1643, 'Camoufler Corruption'],
       ]},
@@ -284,6 +284,7 @@ const abilityHref = id => ON_THIS_PAGE.has(id) ? `#a${id}` : `${OTHER_PAGE}#a${i
 //             un objet consommé s'ajoute aussi au coût : { PA: 1, "Pierre d'éclat": 1 }
 //   recharge: { PA: 1, AT: '1/1 · 3/3 avec armée' }   (ressources remises au maximum ; texte libre accepté)
 //   gain    : { Mana: 50 }                             (ressources rendues)
+//   compteur: 'PV à sacrifier'                         (le joueur choisit X ; les valeurs 'X', '2X' du coût / gain en dépendent)
 //   perte   : { Hygiène: 10 }                          (ressources retirées à la cible)
 //   cooldown: '5 h'                                    (délai avant réutilisation)
 //   portee  : '1 Tile'
@@ -343,7 +344,8 @@ const DETAILS = {
   1642: { // Bouclier de corruption
     cout: { PS: 1, Corruption: 10 },
     cible: 'Soi',
-    statuts: ["Bouclier Magique (jusqu'au prochain Commencer le tour)"],
+    statuts: ['Bouclier Magique (2 tours)'],
+    jet: '3d6 + Force Mentale contre 18 pour lancer le sort',
     conditions: ['Ne pas avoir le statut En mouvement'],
   },
   1631: { // Invocation
@@ -373,9 +375,19 @@ const DETAILS = {
     effets: ['Descend d\'un stade de corruption'],
   },
   1630: { // Se mutiler
-    cout: { PV: 10 },
+    cout: { PV: 'X' },
+    compteur: 'PV à sacrifier',
     cible: 'Soi',
-    gain: { Corruption: 5 },
+    gain: { Corruption: '2X' },
+    notes: 'Compteur : on choisit le nombre de PV sacrifiés (X), et on gagne 2 Corruption par PV. Exemple : 5 PV donnent 10 Corruption.',
+  },
+  9015: { // Mana Corrompu (pas encore dans l'export du moteur)
+    cout: { PS: 1, Corruption: 'X' },
+    compteur: 'Corruption à convertir',
+    cible: 'Soi',
+    gain: { Mana: 'X' },
+    conditions: ['Corruption ≥ 1'],
+    notes: 'Compteur : convertit X Corruption en X Mana (1 pour 1).',
   },
   1624: { // Aura inquiétante
     cout: { PS: 1, Corruption: 5 },
@@ -435,7 +447,8 @@ const DETAILS = {
     cout: { PS: 1, Mana: 15 },
     portee: '6 Tiles',
     cible: '3 cibles',
-    statuts: ["Bouclier Magique (M) (jusqu'au prochain Commencer le tour)"],
+    statuts: ['Bouclier Magique (M) (2 tours)'],
+    jet: '3d6 + Incantation contre 14 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Feu)'],
     sources: ['Pyromancie'],
     notes: 'Coût en Mana réduit par l\'élément : 15 − Feu/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
@@ -662,7 +675,8 @@ const DETAILS = {
     cout: { PS: 1, Mana: 15 },
     portee: '6 Tiles',
     cible: '3 cibles',
-    statuts: ["Bouclier Magique (jusqu'au prochain Commencer le tour)"],
+    statuts: ['Bouclier Magique (2 tours)'],
+    jet: '3d6 + Incantation contre 18 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)'],
     sources: ['Luminomancie'],
     notes: 'Coût en Mana réduit par l\'élément : 15 − Lumière/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
@@ -737,7 +751,8 @@ const DETAILS = {
   1493: { // Peau de Pierre
     cout: { PS: 1, Mana: 15 },
     cible: 'Soi',
-    statuts: ["Bouclier Magique (P) (jusqu'au prochain Commencer le tour)"],
+    statuts: ['Bouclier Magique (P) (2 tours)'],
+    jet: '3d6 + Incantation contre 14 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
     notes: 'Coût en Mana réduit par l\'élément : 15 − Terre/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
@@ -905,7 +920,8 @@ const DETAILS = {
     cout: { PS: 1, Mana: 15 },
     portee: '6 Tiles',
     cible: '3 cibles',
-    statuts: ["Bouclier Magique (jusqu'au prochain Commencer le tour)"],
+    statuts: ['Bouclier Magique (2 tours)'],
+    jet: '3d6 + Incantation contre 18 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', "Ne pas avoir le statut Incantation Interdite (Arcane)"],
     sources: ['Arcaniste'],
   },
@@ -1014,7 +1030,7 @@ const DETAILS = {
     cooldown: '72 h',
     statuts: ['Concert Fait'],
     conditions: ['Ne pas avoir le statut Concert Fait'],
-    effets: ['Donne des pièces de bronze si 6 cibles ou plus autour'],
+    effets: ['Donne des pièces de bronze si 6 cibles ou plus autour', 'Réduit la Corruption des cibles de 25'],
     sources: ['Artiste'],
   },
   479: { // Divertir son auditoire
@@ -1417,8 +1433,8 @@ const DETAILS = {
     cout: { Foi: 'X' },
     portee: '5 Tiles',
     cible: '1 cible',
-    perte: { Corruption: 'X' },
-    notes: 'Retire X Corruption à la cible en consommant X Foi.',
+    perte: { Corruption: '3X' },
+    notes: 'Retire 3 Corruption à la cible par point de Foi consommé : X Foi retirent 3X Corruption.',
     sources: ['Rituels de grâces (menu)'],
   },
   503: { // Charme-Personne
@@ -1640,50 +1656,72 @@ const DETAILS = {
   2582: { // Ciel Sans Nuages
     cout: { PA: 1 },
     cible: 'Soi',
+    effets: ["Contrôle la Corruption qui afflige l'artiste martial pour la chasser de son corps, comme le font les sorciers"],
     conditions: ['Avoir le statut En Combat'],
     sources: ['Maîtrise Voie du Poing et du Pied'],
-    notes: "Effet exact non lisible dans l'export du jeu.",
   },
   2584: { // Infusion de Chi
     cible: 'Soi',
+    effets: ["Lance une deuxième Infusion, en plus de l'infusion normale, pendant 7 jours : l'artiste martial peut se servir de deux infusions en même temps"],
     sources: ['Maîtrise Voie du Poing et du Pied'],
-    notes: "Sans coût. Effet exact non lisible dans l'export du jeu.",
+    notes: 'Sans coût.',
   },
   2578: { // Pied Sauté
     type: 'Attaque',
     cout: { PA: 1 },
     portee: '2 Tiles',
     cible: '1 cible',
+    degats: ['Physiques ou Magiques (le plus élevé)'],
+    defContondante: true, // donnée cachée : estimation du simulateur contre la Défense contondante
+    statuts: ['Confus'],
+    effets: ['Le lanceur se déplace de 2 Tiles en même temps'],
     jet: '3d6 + la meilleure valeur entre Incantation et Capacité de combat',
     conditions: ['Avoir le statut En Combat'],
     sources: ['Maîtrise Voie du Poing et du Pied'],
+    notes: 'Les dégâts tapent sur la Défense contondante de la cible.',
   },
   2579: { // Double Pied
     type: 'Attaque',
     cout: { PA: 1 },
     portee: '1 Tile',
     cible: '1 cible',
+    degats: ['Contondants fixes', 'Physiques ou Magiques (le plus élevé)'],
+    defContondante: true, // donnée cachée : estimation du simulateur contre la Défense contondante
+    degatsFixes: 25,      // donnée cachée : les 25 dégâts fixes de la note
     jet: '3d6 + la meilleure valeur entre Incantation et Capacité de combat',
     conditions: ['Avoir le statut En Combat'],
     sources: ['Maîtrise Voie du Poing et du Pied'],
+    notes: '25 dégâts Contondants fixes + les Dégâts Physiques ou Magiques (le plus élevé des deux). Les dégâts tapent sur la Défense contondante de la cible.',
   },
   2580: { // Croc du Dragon de 'Ombre
     type: 'Attaque',
     cout: { PS: 1 },
     portee: '1 Tile',
     cible: '1 cible',
+    degats: ['Physiques ou Magiques (le plus élevé)'],
+    defContondante: true, // donnée cachée : estimation du simulateur contre la Défense contondante
+    statuts: ['Saignement'],
+    gain: { Corruption: 50 },
     jet: '3d6 + la meilleure valeur entre Incantation et Capacité de combat',
     conditions: ['Avoir le statut En Combat', 'Avoir une Ceste équipée'],
     sources: ['Maîtrise Voie du Poing et du Pied'],
+
+    notes: 'Les dégâts tapent sur la Défense contondante de la cible.',
   },
   2581: { // Paume des trois souffles
     type: 'Attaque',
     cout: { PS: 1 },
     portee: '1 Tile',
     cible: '1 cible',
+    degats: ['Physiques ou Magiques (le plus élevé)'],
+    defContondante: true, // donnée cachée : estimation du simulateur contre la Défense contondante
+    gain: { Corruption: 50 },
+    effets: ["Technique de Qi Obscur : les dégâts sont augmentés selon la Corruption accumulée par le lanceur, jusqu'à +20 maximum"],
     jet: '3d6 + la meilleure valeur entre Incantation et Capacité de combat',
     conditions: ['Avoir le statut En Combat', 'Avoir une Ceste équipée'],
     sources: ['Maîtrise Voie du Poing et du Pied'],
+
+    notes: 'Les dégâts tapent sur la Défense contondante de la cible.',
   },
   2599: { // Coup de Lame (Prothese)
     type: 'Attaque',
@@ -1705,7 +1743,8 @@ const DETAILS = {
     cout: { PA: 1, 'Recharge Prothèse': 1 },
     cible: 'Zone devant le lanceur',
     conditions: ['Avoir le statut En Combat'],
-    notes: "Aucune source ne l'octroie encore dans le jeu. Zone et dégâts exacts non lisibles dans l'export du jeu.",
+    sources: ['Prothèse avec une Bombe Incendiaire équipée'],
+    notes: "Zone et dégâts exacts non lisibles dans l'export du jeu.",
   },
   2596: { // Lance-Filet (Prothese)
     cout: { PA: 1, 'Recharge Prothèse': 1 },
@@ -1713,7 +1752,8 @@ const DETAILS = {
     cible: '1 cible',
     statuts: ['Ralenti'],
     jet: '3d6 + la meilleure valeur entre Capacité de tir, Capacité de combat et Incantation',
-    notes: "Aucune source ne l'octroie encore dans le jeu. Ne fait pas de dégâts. Même effet que Lancer filet.",
+    sources: ['Prothèse avec un Filet équipé'],
+    notes: 'Ne fait pas de dégâts. Même effet que Lancer filet.',
   },
   2598: { // Tir (Prothese)
     type: 'Attaque',
@@ -1722,7 +1762,7 @@ const DETAILS = {
     cible: '1 cible',
     jet: '3d6 + la meilleure valeur entre Capacité de tir, Capacité de combat et Incantation',
     conditions: ['Avoir le statut En Combat'],
-    notes: "Aucune source ne l'octroie encore dans le jeu.",
+    sources: ['Prothèse avec une Flèche Barbelée équipée'],
   },
   2571: { // Parchemin de Transport (Home)
     cout: { 'Parchemin de Transport (Home)': 1 },
@@ -2287,6 +2327,13 @@ const DETAILS = {
     desc: "Permet de sortir d'un combat.",
     notes: "Une seule tentative : en cas d'échec, impossible de relancer. Il faut alors fuir autrement (s'éloigner très loin ou sacrifier un garde).",
   },
+  9016: { // Taper dans les parties (pas encore dans l'export du moteur)
+    portee: '1 Tile',
+    cible: '1 cible',
+    desc: "Permet de fuir un combat quand on est désarmé. Ne fonctionne qu'en duel.",
+    jet: 'Déplacement du lanceur contre Déplacement de la cible, comme Fuir',
+    conditions: ["Ne pas avoir d'arme principale équipée"],
+  },
   83: { // Deplacement supplémentaire
     cout: { PA: 1 },
     cible: 'Soi',
@@ -2318,7 +2365,7 @@ const DETAILS = {
   76: { // Commencer le tour
     desc: 'Déclare le début du tour du personnage et lui rend tous ses points.',
     recharge: { PA: 1, PM: 1, PS: 1, AT: '1/1 · 3/3 avec armée', PP: 1 },
-    retire: ['Posture en cours', 'Flamboiement', 'Bio-Electricite', 'Bouclier Magique', 'Bouclier Magique (M)', 'Bouclier Magique (P)', 'Bourrasque', 'Levée de bouclier'],
+    retire: ['Posture en cours', 'Flamboiement', 'Bio-Electricite', 'Bourrasque', 'Levée de bouclier'],
   },
   75: { // Initiative
     portee: '~16 Tiles',

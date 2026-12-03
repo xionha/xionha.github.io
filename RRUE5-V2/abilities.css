@@ -478,7 +478,7 @@
   .bullets li::marker{ color: var(--bronze); }
   .cond li{ color: var(--text-dim); }
   .resist b{ color: var(--bronze-bright); }
-  .notes{ color: var(--text-dim); font-style: italic; }
+  .notes{ color: var(--text-dim); }
 
   /* Aptitudes non documentées : liste compacte en bas de groupe */
   .undoc{ margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }

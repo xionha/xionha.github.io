@@ -9,6 +9,7 @@ const CHANGELOG = [
     titre: 'Mise à jour du jeu : boucliers magiques, gadgets et Sorcellerie',
     sections: [
       { titre: 'Magie', items: [
+        "Nouvelle formule du <b>coût en Mana des sorts élémentaires</b> : <b>max(Mana − Élément, 5)</b>. L'élément n'est plus divisé par 2, et le coût ne descend jamais sous 5. Par exemple, un sort à 20 Mana coûte 10 avec Sang 10, et 5 à partir de Sang 15.",
         "Les <b>boucliers magiques</b> durent maintenant <b>2 tours</b> (au lieu de jusqu'au prochain Commencer le tour).",
         "Difficultés de lancement harmonisées : <b>14</b> pour les boucliers qui agissent sur une seule défense, <b>18</b> pour ceux qui agissent sur les deux.",
         "<b>Voile Ignite</b> : DC 14. <b>Peau de Pierre</b> : DC <b>14</b> (au lieu de 18).",

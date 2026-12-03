@@ -421,7 +421,7 @@ const DETAILS = {
     effets: ['Soigne la cible de (Dégâts Magiques + Eau du lanceur) × 0.8 PV'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Eau)'],
     sources: ['Hydromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Eau/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Eau, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1495: { // Ecume Apaisante
     cout: { PA: 1, PS: 1, Mana: 15 },
@@ -430,7 +430,7 @@ const DETAILS = {
     retire: ['Brûlure'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Eau)'],
     sources: ['Hydromancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 15 − Eau/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 15 − Eau, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1512: { // Chaleur Suffocante
     type: 'Attaque',
@@ -441,7 +441,7 @@ const DETAILS = {
     statuts: ['Brûlure'],
     conditions: ['Être dans une zone chaude', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Feu)'],
     sources: ['Pyromancie'],
-    notes: 'Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Feu/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Feu, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1597: { // Voile Ignite
     cout: { PS: 1, Mana: 15 },
@@ -451,7 +451,7 @@ const DETAILS = {
     jet: '3d6 + Incantation contre 14 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Feu)'],
     sources: ['Pyromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Feu/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Feu, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1517: { // Flamboiement
     cout: { PS: 1, Mana: 15 },
@@ -461,7 +461,7 @@ const DETAILS = {
     effets: ['Fait reculer le lanceur de 1.5 Tiles'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Feu)'],
     sources: ['Pyromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Feu/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Feu, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1451: { // Boule de Feu
     inesquivable: true, // donnée cachée : jamais affichée (les cibles ne font pas de jet d'Esquive)
@@ -473,7 +473,7 @@ const DETAILS = {
     statuts: ['Brûlure'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Feu)'],
     sources: ['Pyromancie'],
-    notes: 'Le lanceur peut être touché s\'il est dans la zone. Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Feu/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Le lanceur peut être touché s\'il est dans la zone. Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Feu, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1510: { // Embrasement
     cout: { PS: 1, Mana: 15 },
@@ -482,7 +482,7 @@ const DETAILS = {
     statuts: ['Brûlure'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Feu)'],
     sources: ['Pyromancie'],
-    notes: 'Brûlure appliquée sans jet de Résilience. Ne fait pas de dégâts, sauf si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 15 − Feu/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Brûlure appliquée sans jet de Résilience. Ne fait pas de dégâts, sauf si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 15 − Feu, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1511: { // Feu d'artifice
     type: 'Attaque',
@@ -493,7 +493,7 @@ const DETAILS = {
     statuts: ['Brûlure'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Feu)'],
     sources: ['Pyromancie'],
-    notes: 'Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 15 − Feu/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 15 − Feu, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1498: { // Glaciation
     cout: { PS: 1, Mana: 20 },
@@ -502,7 +502,7 @@ const DETAILS = {
     statuts: ["Ralenti (si la cible ne l'est pas déjà)", 'Controle (si la cible est déjà Ralentie)'],
     conditions: ['Avoir le statut En Combat', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Eau)', 'Ne pas avoir le statut Premier Tour'],
     sources: ['Hydromancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Eau/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Eau, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1499: { // Blizzard
     type: 'Attaque',
@@ -512,7 +512,7 @@ const DETAILS = {
     degats: ['Magiques', 'Eau'],
     conditions: ['Être dans une zone froide', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut En mouvement', 'Ne pas avoir le statut Incantation Interdite (Eau)'],
     sources: ['Hydromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 20 − Eau/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 20 − Eau, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1497: { // Gel
     cout: { PA: 1, PS: 1, Mana: 20 },
@@ -521,7 +521,7 @@ const DETAILS = {
     statuts: ['Immobile'],
     conditions: ['Être dans une zone froide', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut En mouvement', 'Ne pas avoir le statut Incantation Interdite (Eau)'],
     sources: ['Hydromancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Eau/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Eau, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1496: { // Geyser
     type: 'Attaque',
@@ -531,7 +531,7 @@ const DETAILS = {
     degats: ['Magiques', 'Eau'],
     conditions: ["Avoir le statut Dans l'eau", 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut En mouvement', 'Ne pas avoir le statut Incantation Interdite (Eau)'],
     sources: ['Hydromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 20 − Eau/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 20 − Eau, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1546: { // Fouet d'eau
     type: 'Attaque',
@@ -541,7 +541,7 @@ const DETAILS = {
     degats: ['Magiques', 'Eau'],
     conditions: ['Ne pas avoir le statut Incantation Interdite (Eau)'],
     sources: ['Hydromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Eau/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Eau, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1507: { // Vent Toxique
     inesquivable: true, // donnée cachée : jamais affichée (les cibles ne font pas de jet d'Esquive)
@@ -551,7 +551,7 @@ const DETAILS = {
     statuts: ['Poison'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: "Ne fait pas de dégâts, sauf si la cible est déjà empoisonnée : Poison aggravé, des dégâts supplémentaires résistés par le Métabolisme. Le lanceur n'est pas affecté, même s'il est dans la zone. Coût en Mana réduit par l'élément : 15 − Air/2. Il faut quand même avoir 15 Mana pour lancer le sort.",
+    notes: "Ne fait pas de dégâts, sauf si la cible est déjà empoisonnée : Poison aggravé, des dégâts supplémentaires résistés par le Métabolisme. Le lanceur n'est pas affecté, même s'il est dans la zone. Coût en Mana réduit par l'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.",
   },
   1595: { // Chaine d'éclairs
     type: 'Attaque',
@@ -561,7 +561,7 @@ const DETAILS = {
     degats: ['Magiques', 'Air'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Air/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1588: { // Bio-Electricite
     cout: { PS: 1, Mana: 15 },
@@ -571,7 +571,7 @@ const DETAILS = {
     effets: ['Fait reculer le lanceur de 1.5 Tiles'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Air/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   504: { // Frappe Télékinetique
     cout: { PA: 1, PS: 1, Mana: 5 },
@@ -588,7 +588,7 @@ const DETAILS = {
     statuts: ['Controle'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 15 − Air/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1765: { // Tornade
     cout: { PS: 1, Mana: 15 },
@@ -598,7 +598,7 @@ const DETAILS = {
     statuts: ['Confus'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: "Ne fait pas de dégâts. Le lanceur peut être touché s'il est dans la zone. Coût en Mana réduit par l'élément : 15 − Air/2. Il faut quand même avoir 15 Mana pour lancer le sort.",
+    notes: "Ne fait pas de dégâts. Le lanceur peut être touché s'il est dans la zone. Coût en Mana réduit par l'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.",
   },
   1548: { // Foudroiement
     inesquivable: true, // donnée cachée : jamais affichée (les cibles ne font pas de jet d'Esquive)
@@ -610,7 +610,7 @@ const DETAILS = {
     jet: '3d6 + Incantation contre 18 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: "Le lanceur peut être touché s'il est dans la zone. Coût en Mana réduit par l'élément : 15 − Air/2. Il faut quand même avoir 15 Mana pour lancer le sort.",
+    notes: "Le lanceur peut être touché s'il est dans la zone. Coût en Mana réduit par l'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.",
   },
   1503: { // Trait de Foudre
     type: 'Attaque',
@@ -620,7 +620,7 @@ const DETAILS = {
     degats: ['Magiques', 'Air'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Air/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1657: { // Terreur Diurne
     cout: { PA: 1, PS: 1, Mana: 20 },
@@ -629,7 +629,7 @@ const DETAILS = {
     statuts: ['Controle'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)', 'La cible doit avoir une malédiction Démon, Vampire ou Lycan (pas Mort Vivant)'],
     sources: ['Luminomancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Lumière/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Lumière, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   2566: { // Bourrasque
     cout: { PA: 1, Mana: 10 },
@@ -639,7 +639,7 @@ const DETAILS = {
     effets: ["Déplace les cibles d'environ 1.49 Tiles : une cible qui fait face au lanceur est repoussée, une cible qui lui tourne le dos est attirée vers lui"],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Air)'],
     sources: ['Aéromancie'],
-    notes: "Ne fait pas de dégâts. Le lanceur n'est pas affecté, même s'il est dans la zone. Coût en Mana réduit par l'élément : 10 − Air/2. Il faut quand même avoir 10 Mana pour lancer le sort.",
+    notes: "Ne fait pas de dégâts. Le lanceur n'est pas affecté, même s'il est dans la zone. Coût en Mana réduit par l'élément : 10 − Air, minimum 5. Il faut quand même avoir 10 Mana pour lancer le sort.",
   },
   1659: { // Trou Noir
     cout: { PS: 1, Mana: 30 },
@@ -648,7 +648,7 @@ const DETAILS = {
     effets: ['Attire les personnages de la zone vers son centre'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)'],
     sources: ['Luminomancie'],
-    notes: "Ne fait pas de dégâts. Le lanceur n'est pas affecté, même s'il est dans la zone. Coût en Mana réduit par l'élément : 30 − Lumière/2. Il faut quand même avoir 30 Mana pour lancer le sort.",
+    notes: "Ne fait pas de dégâts. Le lanceur n'est pas affecté, même s'il est dans la zone. Coût en Mana réduit par l'élément : 30 − Lumière, minimum 5. Il faut quand même avoir 30 Mana pour lancer le sort.",
   },
   1541: { // Lames du jugement
     type: 'Attaque',
@@ -659,7 +659,7 @@ const DETAILS = {
     statuts: ['Brûlure'],
     conditions: ['Être de jour', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)'],
     sources: ['Luminomancie'],
-    notes: 'Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Lumière/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Si la cible brûle déjà : Brûlure aggravée, des dégâts supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Lumière, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1540: { // Rayonnement
     type: 'Attaque',
@@ -669,7 +669,7 @@ const DETAILS = {
     degats: ['Magiques', 'Lumière'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)'],
     sources: ['Luminomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 20 − Lumière/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 20 − Lumière, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1522: { // Bouclier Lumineux
     cout: { PS: 1, Mana: 15 },
@@ -679,7 +679,7 @@ const DETAILS = {
     jet: '3d6 + Incantation contre 18 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)'],
     sources: ['Luminomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Lumière/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Lumière, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1656: { // Salve de soin
     type: 'Soin',
@@ -690,7 +690,7 @@ const DETAILS = {
     effets: ['Soigne les cibles selon les Dégâts Magiques et la stat Lumière du lanceur', 'Une cible Maudite subit à la place des dégâts Magiques + Lumière'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)'],
     sources: ['Luminomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 20 − Lumière/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 20 − Lumière, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1513: { // Flash
     cout: { PS: 1, Mana: 20 },
@@ -699,7 +699,7 @@ const DETAILS = {
     statuts: ['Confus'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Lumière)'],
     sources: ['Luminomancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Lumière/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Lumière, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1489: { // Photosynthese
     type: 'Soin',
@@ -710,7 +710,7 @@ const DETAILS = {
     effets: ['Soigne la cible selon les Dégâts Magiques et la stat Terre du lanceur'],
     conditions: ['Être de jour', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 20 − Terre/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 20 − Terre, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1515: { // Anti-Toxines
     cout: { PS: 1, Mana: 25 },
@@ -719,7 +719,7 @@ const DETAILS = {
     retire: ['Poison', 'Poison de Mana'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 25 − Terre/2. Il faut quand même avoir 25 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 25 − Terre, minimum 5. Il faut quand même avoir 25 Mana pour lancer le sort.',
   },
   1491: { // Chemin de lianes
     cout: { PS: 1, Mana: 20 },
@@ -728,7 +728,7 @@ const DETAILS = {
     statuts: ['Ralenti'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Terre/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Terre, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1490: { // Ronce toxique
     cout: { PS: 1, Mana: 20 },
@@ -737,7 +737,7 @@ const DETAILS = {
     statuts: ['Poison'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
-    notes: 'Ne fait pas de dégâts, sauf si la cible est déjà empoisonnée : Poison aggravé, des dégâts supplémentaires résistés par le Métabolisme. Coût en Mana réduit par l\'élément : 20 − Terre/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts, sauf si la cible est déjà empoisonnée : Poison aggravé, des dégâts supplémentaires résistés par le Métabolisme. Coût en Mana réduit par l\'élément : 20 − Terre, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1519: { // Toxines Etherique
     cout: { PS: 1, Mana: 20 },
@@ -746,7 +746,7 @@ const DETAILS = {
     statuts: ['Poison de Mana'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
-    notes: 'Ne fait pas de dégâts. Si la cible a déjà le Poison de Mana : Poison de Mana aggravé, qui retire du Mana (pas des PV), résisté par le Métabolisme. Coût en Mana réduit par l\'élément : 20 − Terre/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Si la cible a déjà le Poison de Mana : Poison de Mana aggravé, qui retire du Mana (pas des PV), résisté par le Métabolisme. Coût en Mana réduit par l\'élément : 20 − Terre, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1493: { // Peau de Pierre
     cout: { PS: 1, Mana: 15 },
@@ -755,7 +755,7 @@ const DETAILS = {
     jet: '3d6 + Incantation contre 14 pour lancer le sort',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Terre/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Terre, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1492: { // Enchevetrement
     cout: { PS: 1, Mana: 15 },
@@ -765,7 +765,7 @@ const DETAILS = {
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
 
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 15 − Terre/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 15 − Terre, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1488: { // Marionette Macabre
     cout: { PS: 1, Mana: 20 },
@@ -776,7 +776,7 @@ const DETAILS = {
     effets: ['Le lanceur reçoit aussi une Blessure, selon son propre jet'],
     conditions: ['Avoir le statut Saignement', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Sang)'],
     sources: ['Hématomancie'],
-    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Sang/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts. Coût en Mana réduit par l\'élément : 20 − Sang, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1487: { // Liens de sang
     type: 'Attaque',
@@ -787,7 +787,7 @@ const DETAILS = {
     effets: ['Absorbe la vie des cibles : le lanceur récupère 15 PV par cible touchée'],
     conditions: ['Avoir le statut Saignement', 'Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Sang)'],
     sources: ['Hématomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 20 − Sang/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 20 − Sang, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1589: { // Cicatrisation
     type: 'Soin',
@@ -796,7 +796,7 @@ const DETAILS = {
     retire: ['Blessure Normale'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Sang)'],
     sources: ['Hématomancie'],
-    notes: 'Soigne uniquement une Blessure normale : sans effet sur les blessures Majeure, Grave ou Critique. Coût en Mana réduit par l\'élément : 20 − Sang/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Soigne uniquement une Blessure normale : sans effet sur les blessures Majeure, Grave ou Critique. Coût en Mana réduit par l\'élément : 20 − Sang, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1484: { // Suture
     cout: { PS: 1, Mana: 20 },
@@ -804,7 +804,7 @@ const DETAILS = {
     retire: ['Saignement'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Sang)'],
     sources: ['Hématomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 20 − Sang/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 20 − Sang, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1478: { // Scarification
     cout: { PA: 1, Mana: 20 },
@@ -814,7 +814,7 @@ const DETAILS = {
     effets: ['Le lanceur reçoit aussi Saignement'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Sang)'],
     sources: ['Hématomancie'],
-    notes: 'Ne fait pas de dégâts, sauf si la cible saigne déjà : Saignement aggravé, des dégâts de Sang supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Sang/2. Il faut quand même avoir 20 Mana pour lancer le sort.',
+    notes: 'Ne fait pas de dégâts, sauf si la cible saigne déjà : Saignement aggravé, des dégâts de Sang supplémentaires résistés par la Résilience. Coût en Mana réduit par l\'élément : 20 − Sang, minimum 5. Il faut quand même avoir 20 Mana pour lancer le sort.',
   },
   1486: { // Projectile Sanglant
     type: 'Attaque',
@@ -825,7 +825,7 @@ const DETAILS = {
     jet: '3d6 + Incantation contre 3d6 + Esquive de la cible',
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Sang)'],
     sources: ['Hématomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Sang/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Sang, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1550: { // Lame de Roche
     type: 'Attaque',
@@ -835,7 +835,7 @@ const DETAILS = {
     degats: ['Magiques', 'Terre'],
     conditions: ['Ne pas être transformé en Lycan', 'Ne pas avoir le statut Incantation Interdite (Terre)'],
     sources: ['Géomancie'],
-    notes: 'Coût en Mana réduit par l\'élément : 15 − Terre/2. Il faut quand même avoir 15 Mana pour lancer le sort.',
+    notes: 'Coût en Mana réduit par l\'élément : 15 − Terre, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1556: { // Liens Magiques
     cout: { PA: 1, PS: 1, Mana: 15 },

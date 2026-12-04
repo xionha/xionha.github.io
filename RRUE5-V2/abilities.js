@@ -2053,7 +2053,8 @@ const DETAILS = {
     cout: { AT: 1 },
     cible: 'Ligne devant le lanceur · 10 Tiles de long, 1 Tile de large',
     inesquivable: true, // donnée cachée : jamais affichée (les cibles ne font pas de jet d'Esquive)
-    jet: 'Dégâts : Puissance de Troupe / 3 + 1d8 − Défenses tranchantes (cible)',
+    jet: 'Dégâts : Puissance de Troupe / 3 + 1d8',
+    defCible: 'Défenses tranchantes', // donnée cachée : défense retirée par le simulateur (voir la note)
     conditions: ['Avoir le statut En Combat'],
     effets: ['Lance une attaque en ligne qui inflige des dégâts inesquivables'],
     notes: 'Les dégâts tapent sur la Défense tranchante de la cible.',

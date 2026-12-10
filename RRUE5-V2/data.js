@@ -119,7 +119,7 @@ const SPECIES = {
   "Gobelin": { parents: { savoirFaire: 3, reflexes: 2 }, flatStats: { pv: -25 }, elemental: {}, notes: [] },
   "Orc": { parents: { conditionPhysique: 3 }, flatStats: { defense: 5 }, elemental: {}, notes: [] },
   "Drakheide": { parents: { conditionPhysique: 3 }, flatStats: { defense: 5 }, elemental: {}, notes: ['Octroie : Coup de griffes', 'Octroie : Coup de caudale'] },
-  "Elfe": { parents: { esprit: 2, reflexes: 1, presence: 2 }, flatStats: {}, elemental: {}, notes: [] },
+  "Elfe": { parents: { esprit: 2, reflexes: 1, presence: 1, conditionPhysique: 1 }, flatStats: {}, elemental: {}, notes: [] },
   "Semi-Hommes": { parents: { savoirFaire: 1, conditionPhysique: 1, esprit: 2, reflexes: 1, presence: 1 }, flatStats: {}, elemental: {}, notes: [] },
 };
 

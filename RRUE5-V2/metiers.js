@@ -31,8 +31,15 @@ const METIERS = [
         ['Masse', 27], ['Lance', 18], ['Dague', 27], ['Katana', 18],
       ] },
       { titre: 'Armes de qualité', crafts: [
-        ['Lame de qualité', 36], ['Espadon de qualité', 66], ['Hache de qualité', 36], ['Grande Hache de qualité', 66], ['Matraque de qualité', 36],
-        ['Masse de qualité', 66], ['Lance de qualité', 36], ['Dague de qualité', 66], ['Katana de qualité', 36],
+        ['Lame de qualité', 36, 'Nécessite : Lame'],
+        ['Espadon de qualité', 66, 'Nécessite : Espadon'],
+        ['Hache de qualité', 36, 'Nécessite : Hache'],
+        ['Grande Hache de qualité', 66, 'Nécessite : Grande Hache'],
+        ['Matraque de qualité', 36, 'Nécessite : Matraque'],
+        ['Masse de qualité', 66, 'Nécessite : Masse'],
+        ['Lance de qualité', 36, 'Nécessite : Lance'],
+        ['Dague de qualité', 66, 'Nécessite : Dague'],
+        ['Katana de qualité', 36, 'Nécessite : Katana'],
       ] },
       { titre: 'Boucliers, armes secondaires et munitions', crafts: [
         ['Pieu Argent', 9], ['Bouclier', 15], ['Bouclier de qualité', 30], ['Lame de lancer', 3],

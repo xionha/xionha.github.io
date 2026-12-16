@@ -574,7 +574,7 @@ const DETAILS = {
     notes: 'Coût en Mana réduit par l\'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   504: { // Frappe Télékinetique
-    cout: { PA: 1, PS: 1, Mana: 5 },
+    cout: { PS: 1, Mana: 5 },
     portee: '3 Tiles',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -582,7 +582,7 @@ const DETAILS = {
     effets: ['Fait tomber la cible en arrière'],
   },
   1509: { // Eclair Paralysant
-    cout: { PA: 1, PS: 1, Mana: 15 },
+    cout: { PS: 1, Mana: 15 },
     portee: '6 Tiles',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -623,7 +623,7 @@ const DETAILS = {
     notes: 'Coût en Mana réduit par l\'élément : 15 − Air, minimum 5. Il faut quand même avoir 15 Mana pour lancer le sort.',
   },
   1657: { // Terreur Diurne
-    cout: { PA: 1, PS: 1, Mana: 20 },
+    cout: { PS: 1, Mana: 20 },
     portee: '6 Tiles',
     cible: '3 cibles · Maudits uniquement',
     statuts: ['Controle'],
@@ -865,7 +865,7 @@ const DETAILS = {
     effets: ['Produit 1 Flèches/Carreaux (Toxique) ou 1 Lames de jet empoisonnés (Toxique), selon la munition consommée'],
   },
   2559: { // Désorientation Synaptique
-    cout: { PA: 1, PS: 1, Mana: 15 },
+    cout: { PS: 1, Mana: 15 },
     portee: '6 Tiles',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -1365,7 +1365,7 @@ const DETAILS = {
     notes: 'Utilisable dès le Premier Tour. Sans effet si la cible n\'est pas montée.',
   },
   1459: { // Pierre d'éclat
-    cout: { PA: 1, PS: 1, "Pierre d'éclat": 1 },
+    cout: { PA: 1, "Pierre d'éclat": 1 },
     portee: '3 Tiles',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -1393,7 +1393,7 @@ const DETAILS = {
     statuts: ['Immobile'],
   },
   719: { // Faucher les jambes
-    cout: { PA: 1, PS: 1 },
+    cout: { PS: 1 },
     portee: '1 Tile',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -1543,7 +1543,7 @@ const DETAILS = {
     effets: ['Projette son personnage de 3 Tiles en avant vers la cible'],
   },
   718: { // Renverser
-    cout: { PA: 1, PS: 1 },
+    cout: { PS: 1 },
     portee: '1 Tile',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -1558,7 +1558,7 @@ const DETAILS = {
     notes: 'Ne fait pas de dégâts.',
   },
   1946: { // Renversement (Deux armes)
-    cout: { PA: 1, PS: 1 },
+    cout: { PA: 1 },
     portee: '1 Tile',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -1584,7 +1584,7 @@ const DETAILS = {
     notes: 'Ne fait pas de dégâts.',
   },
   1941: { // Faucher les jambes (Deux armes)
-    cout: { PA: 1, PS: 1 },
+    cout: { PA: 1 },
     portee: '1 Tile',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -1980,7 +1980,7 @@ const DETAILS = {
     notes: 'Les Dégâts Physiques ne comptent pas : à la place, Dégâts d\'Adresse (Adresse × 2) en plus des dégâts de type.',
   },
   1017: { // Tir de semonce
-    cout: { PA: 1, PS: 1, Munitions: 1 },
+    cout: { PS: 1, Munitions: 1 },
     portee: '6 Tiles',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -2010,7 +2010,7 @@ const DETAILS = {
     notes: "Dégâts Perforants fixes (pas influencés par l'arme) + les Dégâts d'Adresse (Adresse × 2). Les Dégâts Physiques ne comptent pas.",
   },
   616: { // Coup de bouclier
-    cout: { PA: 1, PS: 1 },
+    cout: { PS: 1 },
     portee: '1 Tile',
     cible: '1 cible',
     statuts: ['Controle'],
@@ -2352,7 +2352,7 @@ const DETAILS = {
   79: { // Terminer le combat
     cible: 'Soi',
     desc: "Met fin au combat uniquement pour le personnage qui l'utilise et lui retire les statuts temporaires liés au combat.",
-    retire: ['Confus', 'Controle', 'Incontrolable', 'Immobile', 'Ralenti', 'En mouvement'],
+    retire: ['Confus', 'Inébranlable', 'Controle', 'Incontrolable', 'Immobile', 'Ralenti', 'En mouvement'],
     notes: 'Liste des statuts retirés non exhaustive.',
   },
   78: { // Terminer tour (Controle)
@@ -2530,6 +2530,7 @@ const STATUS_COLORS = {
   'Confus': '#e8d25f',
   'Controle': '#ef7d5e',
   'Incontrolable': '#c9a0e8',
+  'Inébranlable': '#e0c98a',
   'Immobile': '#6fa8e6',
   'Ralenti': '#8aa0c8',
   'En mouvement': '#5fd0b8',

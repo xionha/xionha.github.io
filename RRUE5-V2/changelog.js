@@ -5,6 +5,20 @@
 // ============================================================================
 const CHANGELOG = [
   {
+    date: '16 décembre 2026',
+    titre: 'Mise à jour du jeu : Confusion et coût des contrôles',
+    sections: [
+      { titre: 'Confusion', items: [
+        "L'état <b>Confus</b> ne peut plus être appliqué qu'<b>un tour sur deux</b> : un personnage qui devient Confus reçoit aussi l'état <b>Inébranlable</b> pendant <b>2 tours</b>, qui empêche de le rendre à nouveau Confus.",
+      ]},
+      { titre: 'Contrôles', items: [
+        "Coûtent maintenant seulement <b>1 PS</b> (et plus de PA) : <b>Coup de bouclier</b>, <b>Renverser</b>, <b>Faucher les jambes</b>, <b>Tir de semonce</b>, <b>Éclair paralysant</b>, <b>Terreur Diurne</b>, <b>Désorientation synaptique</b>, <b>Frappe télékinétique</b>. Le coût en Mana ou en munitions ne change pas.",
+        "Coûtent maintenant seulement <b>1 PA</b> (et plus de PS) : <b>Renversement (Deux armes)</b>, <b>Faucher les jambes (Deux armes)</b>, <b>Pierre d'éclat</b>.",
+        "Pour rappel, un <b>Contrôle</b> ne peut être appliqué qu'<b>un tour sur trois</b> (la cible devient Incontrôlable pendant 3 tours).",
+      ]},
+    ],
+  },
+  {
     date: '3 décembre 2026',
     titre: 'Mise à jour du jeu : boucliers magiques, gadgets et Sorcellerie',
     sections: [

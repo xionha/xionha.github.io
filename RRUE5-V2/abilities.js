@@ -2502,6 +2502,10 @@ indexSource('Consommable', CONSUMABLES);
 indexSource('Environnement', ENVIRONMENTS);
 grantedAbilities(TENERIFFE.notes).forEach(a => addGrant(a, 'Lignée', 'Ténériffe'));
 grantedAbilities(ESCLAVE.notes).forEach(a => addGrant(a, 'Statut', 'Esclave'));
+// Maîtrise Sorcier (MAITRISES n'a pas de notes) : aptitudes octroyées en jeu
+['Aura inquiétante', 'Se mutiler', 'Invocation', "Poids de l'âme", 'Bouclier de corruption',
+ 'Frappe Télékinetique', 'Pacte Demoniaque', 'Charme-Personne', 'Camoufler Corruption', 'Mana Corrompu',
+].forEach(a => addGrant(a, 'Maîtrise', 'Sorcier'));
 TALENTS.forEach(t => grantedAbilities(t.notes).forEach(a => addGrant(a, 'Talent', t.name)));
 // les formes du Changeforme nécessitent le talent du même nom
 Object.entries(DATA_LINKS).forEach(([id, [coll]]) => {

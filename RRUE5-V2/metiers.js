@@ -75,16 +75,16 @@ const METIERS = [
     nom: 'Alchimiste',
     groupes: [
       { titre: 'Poisons et antidotes', crafts: [
-        ['Poison de Mana', 10], ['Antidote Poison de Mana', 5], ['Poison Toxique', 10], ['Antidote Poison Toxique', 5],
+        ['3× Poison de Mana', 10], ['3× Antidote Poison de Mana', 5], ['3× Poison Toxique', 10], ['3× Antidote Poison Toxique', 5],
       ] },
       { titre: 'Potions et remèdes', crafts: [
-        ['3× Potion de Mana', 4], ['Baume cicatrisant', 3], ['Baume anti brûlure', 3], ['3× Potion de vie', 4],
-        ['Philtre de fertilité', 3], ["Philtre d'infertilité", 3], ['Remède Brume Ecarlate', 4],
-        ['Remède Langueur des tombes', 4], ['Remède Lenteur du sang', 4],
+        ['3× Potion de Mana', 4], ['3× Baume cicatrisant', 3], ['3× Baume anti brûlure', 3], ['3× Potion de vie', 4],
+        ['Philtre de fertilité', 3], ["Philtre d'infertilité", 3], ['3× Remède Brume Ecarlate', 4],
+        ['3× Remède Langueur des tombes', 4], ['3× Remède Lenteur du sang', 4],
       ] },
       { titre: 'Dopants et produits divers', crafts: [
         ['Dopant Mystique', 6], ['Dopant Physique', 6], ['Recreatif', 3], ['Aphrodisiaque', 6],
-        ['Parfum', 1], ['Savon', 1], ['Comsétiques', 1], ["Flasque d'acide", 3], ['Potion de Lactation', 1],
+        ['Parfum', 1], ['Savon', 1], ['Cosmétiques', 1], ["Flasque d'acide", 3], ['Potion de Lactation', 1],
       ] },
       { titre: 'Essences', crafts: [
         ['Essence de feu', 5], ["Essence d'eau", 5], ["Essence d'air", 5], ['Essence de terre', 5],
@@ -95,7 +95,7 @@ const METIERS = [
   {
     nom: 'Tavernier',
     crafts: [
-      ['Casse-croûte', 2], ['Repas', 3], ['Jus', 3], ['Alcool doux', 4], ['Spiritueux', 7],
+      ['3× Casse-croûte', 2], ['3× Repas', 3], ['3× Jus', 3], ['3× Alcool doux', 4], ['3× Spiritueux', 7],
       ['Dés pour jeux', 1], ['Rations de guerres', 8], ['Plat Préparé', 5], ['Boisson Préparée', 5],
     ],
   },
@@ -117,8 +117,8 @@ const METIERS = [
   {
     nom: 'Médecin',
     crafts: [
-      ['Baume cicatrisant', 3], ['Baume anti brûlure', 3], ['3× Potion de vie', 4],
-      ['Remède Brume Ecarlate', 4], ['Remède Langueur des tombes', 4], ['Remède Lenteur du sang', 4],
+      ['3× Baume cicatrisant', 3], ['3× Baume anti brûlure', 3], ['3× Potion de vie', 4],
+      ['3× Remède Brume Ecarlate', 4], ['3× Remède Langueur des tombes', 4], ['3× Remède Lenteur du sang', 4],
     ],
   },
 ];

@@ -5,8 +5,17 @@
 // ============================================================================
 const CHANGELOG = [
   {
+    date: '17 décembre 2026',
+    titre: 'Mise à jour : Double fente',
+    sections: [
+      { titre: 'Combat à deux armes', items: [
+        "<b>Double fente (Deux armes)</b> coûte maintenant <b>1 PS</b> au lieu de 1 PA.",
+      ]},
+    ],
+  },
+  {
     date: '16 décembre 2026',
-    titre: 'Mise à jour du jeu : Confusion et coût des contrôles',
+    titre: 'Mise à jour : Confusion et coût des contrôles',
     sections: [
       { titre: 'Confusion', items: [
         "L'état <b>Confus</b> ne peut plus être appliqué qu'<b>un tour sur deux</b> : un personnage qui devient Confus reçoit aussi l'état <b>Inébranlable</b> pendant <b>2 tours</b>, qui empêche de le rendre à nouveau Confus.",
@@ -20,7 +29,7 @@ const CHANGELOG = [
   },
   {
     date: '3 décembre 2026',
-    titre: 'Mise à jour du jeu : boucliers magiques, gadgets et Sorcellerie',
+    titre: 'Mise à jour : boucliers magiques, gadgets et Sorcellerie',
     sections: [
       { titre: 'Magie', items: [
         "Nouvelle formule du <b>coût en Mana des sorts élémentaires</b> : <b>max(Mana − Élément, 5)</b>. L'élément n'est plus divisé par 2, et le coût ne descend jamais sous 5. Par exemple, un sort à 20 Mana coûte 10 avec Sang 10, et 5 à partir de Sang 15.",
@@ -49,7 +58,7 @@ const CHANGELOG = [
   },
   {
     date: '24 novembre 2026',
-    titre: 'Mise à jour du jeu : arts martiaux, prothèses et équilibrage',
+    titre: 'Mise à jour : arts martiaux, prothèses et équilibrage',
     sections: [
       { titre: 'Nouveautés', items: [
         "<b>Arts martiaux</b> : nouvelle Maîtrise <b>Voie du Poing et du Pied</b>. Elle donne Ciel Sans Nuages et Infusion de Chi, et débloque Pied Sauté, Double Pied et Bond. Jet d'attaque : 3d6 + la meilleure valeur entre Incantation et Capacité de combat.",
@@ -65,7 +74,7 @@ const CHANGELOG = [
       ]},
       { titre: 'Combat', items: [
         "<b>Tir de Pistolet</b> : portée de 6 à <b>4 Tiles</b>.",
-        "<b>Attrapper</b> et <b>Coup de tête</b> ne sont plus donnés automatiquement quand on est sans arme (l'ancien état « Désarmé » est devenu Artiste Martial).",
+        "<b>Attrapper</b> et <b>Coup de tête</b> sont supprimés.",
       ]},
       { titre: 'Corruption', items: [
         "<b>Divertir son auditoire</b> : rapporte <b>40</b> pièces de bronze au lieu de 20 et réduit la Corruption des spectateurs de 25.",

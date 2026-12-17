@@ -19,10 +19,10 @@ const ALL_CATEGORIES = [
         [86, 'Fuir'], [9016, 'Taper dans les parties'], [1986, 'Remonter à Cheval'],
       ]},
       { label: 'Actions de mêlée', abilities: [
-        [1987, "Changer d'arme"], [1724, 'Attrapper'], [1988, 'Couper liens'],
+        [1987, "Changer d'arme"], [1988, 'Couper liens'],
       ]},
       { label: 'Frappes de base', desc: "L'attaque standard de chaque type d'arme.", abilities: [
-        [1725, 'Coup de tête'], [596, 'Coup de Lame'], [2409, 'Coup de Lame (Bottes Dagues)'],
+        [596, 'Coup de Lame'], [2409, 'Coup de Lame (Bottes Dagues)'],
         [1785, 'Coup de Lance'], [710, 'Coup de masse'],
         [720, 'Coup de hampe'], [2003, 'Coup de hampe (2M)'], [721, 'Coup de pommeau'],
         [616, 'Coup de bouclier'],
@@ -1593,21 +1593,12 @@ const DETAILS = {
   },
   1942: { // Double fente (Deux armes)
     type: 'Attaque',
-    cout: { PA: 1 },
+    cout: { PS: 1 },
     portee: '1 Tile',
     cible: '1 cible',
     degats: ['Contondants'],
     statuts: ['Confus'],
     conditions: ['Avoir Voie Jumelle','Ne pas avoir une arme à deux mains équipée'],
-  },
-  1725: { // Coup de tête
-    type: 'Attaque',
-    cout: { PA: 1 },
-    portee: '1 Tile',
-    cible: '1 cible',
-    degats: ['Contondants'],
-    conditions: ['Avoir le statut En Combat'],
-    notes: "Les bonus de Dégâts Contondants (arme, consommables…) ne sont pas pris en compte. Auparavant octroyé automatiquement sans arme (état « Désarmé ») : depuis la mise à jour de novembre, plus aucune source connue ne l'octroie.",
   },
   1919: { // Utiliser posture offensive
     cout: { PP: 1 },
@@ -1775,14 +1766,6 @@ const DETAILS = {
     cible: 'Soi',
     effets: ['Téléporte le personnage à Telith'],
     notes: "Interdit de l'utiliser pour fuir une capture : respectez les règles du home.",
-  },
-  1724: { // Attrapper
-    cout: { PS: 1 },
-    portee: '1 Tile',
-    cible: '1 cible',
-    statuts: ['Immobile'],
-    conditions: ['Avoir le statut En Combat'],
-    notes: "Ne fait pas de dégâts. Auparavant octroyé automatiquement sans arme (état « Désarmé ») : depuis la mise à jour de novembre, plus aucune source connue ne l'octroie.",
   },
   1013: { // Lancer de couteau
     type: 'Attaque',
@@ -2359,6 +2342,7 @@ const DETAILS = {
     desc: 'Termine son tour sans rien faire.',
     retire: ['Controle'],
     statuts: ['Incontrolable (3 tours)'],
+    notes: "Un tour sous Contrôle ne compte pas dans la durée des statuts : seul un Terminer le tour normal la fait diminuer (par exemple, un personnage Inébranlable le reste après son tour sous Contrôle). Les dégâts sur la durée (Saignement, Brûlure, Poison, Poison de Mana) ne s'appliquent pas pendant ce tour.",
   },
   77: { // Terminer le tour
     desc: 'Met fin au tour du personnage.',

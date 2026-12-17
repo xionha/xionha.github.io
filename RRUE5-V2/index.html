@@ -494,6 +494,8 @@
     font-style: italic;
   }
   .talent-effect .stat-chip{ margin: 0; }
+  .equip-footnote{ display:block; font-size: 13px; font-style: italic; color: var(--text-faint); margin-top: 4px; }
+  .effect-footnote{ flex-basis: 100%; font-size: 13px; font-style: italic; color: var(--text-faint); margin-top: 2px; }
 
   .talent-toggle{
     flex-shrink:0;
@@ -1179,7 +1181,7 @@
       <circle cx="12" cy="2" r="1.3" fill="currentColor" stroke="none"/>
     </svg>
     <h1>Simulateur d'Attributs</h1>
-    <p>Répartissez vos points et observez la fourchette de chaque caractéristique</p>
+    <p>Répartissez vos points et observez l'évolution de chaque caractéristique</p>
     <div class="hero-rule"><span class="diamond" id="hitcalcTrigger"></span></div>
     <nav class="page-links" aria-label="Pages">
       <a class="page-link" href="index.html" aria-current="page">Simulateur d'Attributs</a>
@@ -2550,7 +2552,10 @@ function consumableEffectText(c){
   Object.entries(c.extraStats || {}).forEach(([k, v]) => entries.push([EXTRA_STATS[k] || k, v]));
   let html = entries.length ? statChipsHTML(entries) : '';
   (c.notes || []).forEach(n => { html += `<span class="stat-chip neutral">${n}</span>`; });
-  return html || '<span class="stat-chip neutral">Aucune donnée pour le moment</span>';
+  if (!html) html = '<span class="stat-chip neutral">Aucune donnée pour le moment</span>';
+  // note affichée sous les effets, sur sa propre ligne
+  if (c.footnote) html += `<span class="effect-footnote">${c.footnote}</span>`;
+  return html;
 }
 
 const consumableList = document.getElementById('consumableList');
@@ -2697,6 +2702,7 @@ function buildEquipPlainSummary(slot, itemName){
     lines.push(n);
     if (attrUnder && n === item.attrDeltaNote) attrLines.forEach(l => lines.push(`   ${l}`));
   });
+  if (item.footnote) lines.push(item.footnote);
   return lines.length ? lines.join('\n') : 'Aucun effet particulier';
 }
 
@@ -2854,6 +2860,9 @@ function buildEquipDescriptionHTML(slot, itemName){
       html += `<span class="ability-sub">${attrEntries.map(([label, v]) => flatSpanHTML(label, v, blocked ? 'neg' : undefined)).join('')}</span>`;
     }
   });
+
+  // note affichée en bas de la description
+  if (item.footnote) html += `<span class="equip-footnote">${item.footnote}</span>`;
 
   return html;
 }
